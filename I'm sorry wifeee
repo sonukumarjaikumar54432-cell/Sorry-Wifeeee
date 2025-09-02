@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorry Wifee ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+      transition: all 0.5s ease;
+    }
+    .note, .response {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      text-align: center;
+      max-width: 600px;
+      animation: fadeIn 1s ease;
+    }
+    .response { display: none; }
+    .message { font-size: 1.2rem; color: #555; line-height: 1.6; }
+    .highlight { color: #e17055; font-weight: bold; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .floating-hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      top: 0; left: 0;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: url('https://cdn-icons-png.flaticon.com/512/833/833472.png') no-repeat center/cover;
+      animation: float 4s linear forwards;
+    }
+    @keyframes float {
+      from { transform: translateY(100vh) scale(0.8); opacity: 1; }
+      to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="note" id="noteBox">
+    <h1 class="text-3xl font-bold mb-4">Dear Wifee,</h1>
+    <p class="message">
+      I’m truly sorry for any hurt I’ve caused. You are my world, my love, and my forever.  
+    </p>
+    <p class="message highlight mt-2">Please forgive me ❤️</p>
+
+    <textarea id="userInput" rows="3" class="w-full mt-4 p-2 border rounded-lg" placeholder="Type your reply here..."></textarea>
+    <button id="submitBtn" class="mt-4 px-6 py-2 bg-pink-500 text-white rounded-full hover:bg-pink-600">Send</button>
+  </div>
+
+  <div class="response" id="responseBox">
+    <h2 class="text-2xl font-bold mb-4">Your Response 💌</h2>
+    <p class="highlight" id="userReply"></p>
+    <p class="message mt-4">I only love you ❤️</p>
+  </div>
+
+  <div class="floating-hearts" id="hearts"></div>
+
+  <script>
+    const btn = document.getElementById("submitBtn");
+    const noteBox = document.getElementById("noteBox");
+    const responseBox = document.getElementById("responseBox");
+    const reply = document.getElementById("userReply");
+    const hearts = document.getElementById("hearts");
+
+    btn.addEventListener("click", () => {
+      const text = document.getElementById("userInput").value.trim();
+      if (!text) {
+        alert("Please type a message 💌");
+        return;
+      }
+      reply.textContent = text;
+      noteBox.style.display = "none";
+      responseBox.style.display = "block";
+      document.body.style.background = "linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)";
+
+      // floating hearts
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDelay = Math.random() * 2 + "s";
+        hearts.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+    });
+  </script>
+</body>
+</html>
